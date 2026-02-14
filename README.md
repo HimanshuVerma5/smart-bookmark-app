@@ -1,36 +1,118 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Smart Bookmark App
 
-## Getting Started
+A simple real-time bookmark manager built using **Next.js (App Router)**, **Supabase (Auth + Database + Realtime)** and **Tailwind CSS**.
 
-First, run the development server:
+---
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## 🚀 Features
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- **Google OAuth Login (No email/password)**
+- Add bookmarks (Title + URL)
+- Delete your own bookmarks
+- Bookmarks are private to each user
+- Real-time sync between multiple tabs
+- Deployed on Vercel
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 🛠 Tech Stack
 
-## Learn More
+- **Next.js (App Router)**
+- **Supabase** (Authentication, PostgreSQL, Realtime)
+- **Tailwind CSS**
+- **TypeScript**
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 🔐 Authentication
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Users can log in only using **Google OAuth**.  
+No email/password authentication is implemented.
 
-## Deploy on Vercel
+Supabase handles session management and token refresh automatically.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+---
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 🔄 Real-Time Sync
+
+The app uses **Supabase Realtime channels** to listen to database changes.
+
+Example:
+
+- Open Tab A and Tab B
+- Add a bookmark in Tab A
+- It instantly appears in Tab B without refreshing
+
+This was implemented using:
+
+- `supabase.channel()`
+- `postgres_changes` listener
+- `onAuthStateChange()` for session sync
+
+---
+
+## 🔒 Privacy
+
+Bookmarks are filtered by `user_id`, so each user only sees their own bookmarks.
+
+Row Level Security (RLS) is enabled in Supabase to ensure users cannot access other users’ data.
+
+---
+
+## 🧠 Problems I Faced
+
+### 1️⃣ Google OAuth “Failed to fetch” Error
+
+While setting up Google login, I was repeatedly getting a **"Failed to fetch"** error.
+
+After debugging, I found:
+
+- It was caused due to cached session issues
+- The browser was storing an invalid auth state
+
+### How I Fixed It:
+
+- Cleared browser cache
+- Tried login in Incognito mode
+- Rechecked Supabase redirect URLs
+
+After that, Google OAuth worked properly.
+
+This helped me understand how OAuth redirect URLs and browser cache affect authentication.
+
+---
+
+### 2️⃣ Multi-Tab Real-Time Sync Issue
+
+Initially, real-time updates were not syncing properly between two tabs.
+
+The issue was:
+
+- Auth state was not updating correctly across tabs
+
+### Solution:
+
+- Used `supabase.auth.onAuthStateChange()`
+- Ensured realtime channel cleanup on unmount
+- Properly re-fetched bookmarks when user changes
+
+After implementing this, both tabs stayed fully synced.
+
+---
+
+## 🌍 Live Demo
+
+**Vercel URL:**  
+👉 Add your deployed link here
+
+---
+
+## 📂 GitHub Repository
+
+👉 Add your GitHub repo link here
+
+---
+
+## ⏳ Time Taken
+
+Approximately **1–2 days**, including debugging OAuth and real-time sync issues.
