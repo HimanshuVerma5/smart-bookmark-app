@@ -103,7 +103,7 @@ After implementing this, both tabs stayed fully synced.
 ## 🌍 Live Demo
 
 **Vercel URL:**  
-👉 Add your deployed link here
+👉 (https://smart-bookmark-app-ten-olive.vercel.app/)
 
 ---
 
